@@ -10,8 +10,8 @@ Pendiente:
 """
 import tkinter as tk
 
-# Cambiar a GestorTareas cuando el backend este listo:
-from gestor_tareas.gestor_falso import GestorFalso as Gestor
+# Backend listo: la GUI solo usa los metodos de GestorTareas.
+from gestor_tareas.gestor import GestorTareas as Gestor
 
 
 def iniciar():

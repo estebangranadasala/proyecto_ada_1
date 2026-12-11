@@ -7,7 +7,7 @@ Entrega: **viernes 11 de diciembre de 2026, 23:59** (link del repositorio en el 
 
 ## 1. División de roles
 
-| | **Persona A · Núcleo (backend)** | **Persona B · Interfaz (GUI) + documentación** |
+| | **Esteban · Núcleo (backend)** | **Ricardo · Interfaz (GUI) + documentación** |
 |---|---|---|
 | Archivos | `gestor_tareas/` (`tarea.py`, `heap.py`, `avl.py`, `gestor.py`), `tests/` | `gui/app.py`, `main.py`, `README.md`, `docs/` |
 | Qué hace | Implementa las estructuras desde cero y la clase que las une | Construye la ventana, conecta botones con el gestor, dibuja el AVL y el heap, escribe la documentación |
@@ -41,7 +41,7 @@ class GestorTareas:
     def avl_raiz(self)                               # para dibujar el AVL
 ```
 
-Mientras A termina, B trabaja con un `GestorFalso` (mismos métodos, con una lista normal por dentro). Cuando A sube el real, B solo cambia una línea del import.
+Estado: el backend ya está implementado y probado; la GUI usa `GestorTareas` directamente. Guía para la GUI: [guia_gui.md](guia_gui.md).
 
 **Orden de prioridad acordado:** alta > media > baja. Si empatan, gana la fecha de vencimiento más cercana. Si siguen empatadas, gana la que llegó primero.
 
@@ -62,9 +62,9 @@ Mientras A termina, B trabaja con un `GestorFalso` (mismos métodos, con una lis
 | Bloque | Persona A | Persona B |
 |---|---|---|
 | 1 · Arranque (juntos, ~30 min) | Acordar contrato y prioridades; crear repo | Diagramas base (arquitectura y clases) |
-| 2 · Construcción | `tarea.py` + `heap.py` (con mapa id → posición) | Ventana principal: formulario, tabla, botones con `GestorFalso` |
+| 2 · Construcción | `tarea.py` + `heap.py` (con mapa id → posición) | Ventana principal: formulario, tabla y botones |
 | 3 · Construcción | `avl.py` (insertar, buscar, eliminar con *next*, rotaciones) | Buscador por ID, mensajes de error, dibujo del AVL y del heap |
-| 4 · Integración (juntos) | `gestor.py` + 4 pruebas en `tests/` | Cambiar `GestorFalso` por el real; probar todo en la GUI |
+| 4 · Integración (juntos) | `gestor.py` + 4 pruebas en `tests/` | Probar todo en la GUI con el backend real |
 | 5 · Cierre (juntos) | Tabla de complejidades; revisar código | README, capturas, diagramas finales; subir link al campus |
 
 ---

@@ -18,14 +18,23 @@ class Tarea:
     llegada: int = field(default_factory=lambda: next(_orden_llegada), compare=False)
 
     def __post_init__(self):
+        if not isinstance(self.id, int):
+            raise ValueError("El id debe ser un numero entero")
+        if not self.descripcion or not self.descripcion.strip():
+            raise ValueError("La descripcion no puede estar vacia")
         if self.prioridad not in PRIORIDADES:
-            raise ValueError(f"Prioridad invalida: {self.prioridad}")
+            raise ValueError(f"Prioridad invalida: {self.prioridad} (use alta, media o baja)")
+        if not isinstance(self.vencimiento, date):
+            raise ValueError("La fecha de vencimiento debe ser un objeto date")
 
     def clave(self) -> tuple:
         """Mayor clave = mas urgente.
 
-        1) prioridad alta > media > baja
+        1) prioridad: alta > media > baja
         2) si empatan, gana la fecha de vencimiento mas cercana
         3) si siguen empatadas, gana la que llego primero
         """
         return (PRIORIDADES[self.prioridad], -self.vencimiento.toordinal(), -self.llegada)
+
+    def __str__(self) -> str:
+        return f"[{self.id}] {self.descripcion} ({self.prioridad}, vence {self.vencimiento.isoformat()})"
