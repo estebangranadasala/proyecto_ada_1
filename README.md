@@ -9,7 +9,7 @@ Sistema de gestión de tareas que usa un **montículo binario (MaxHeap)** para a
 | Nombre | Rol |
 |---|---|
 | Esteban Granada Salamanca | _por definir_ |
-| _Compañero_ | _por definir_ |
+| Ricardo David Hallado | _por definir_ |
 
 ## Requisitos
 
