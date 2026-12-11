@@ -41,7 +41,7 @@ class AVL:
     def __init__(self):
         self.raiz: Optional[NodoAVL] = None
         self.tamano = 0
-        self.rotaciones: list[str] = []   # historial, p. ej. "LL en 29" (para mostrar en la GUI)
+        self.rotaciones: list[str] = []   # historial de rotaciones, ej: "LL en 29"
 
     def __len__(self) -> int:
         return self.tamano
@@ -90,7 +90,7 @@ class AVL:
         return res
 
     def es_valido(self) -> bool:
-        """Verifica orden de BST, alturas y factores de balance (para pruebas)."""
+        """Revisa el orden del arbol, las alturas y los factores de balance."""
         def rec(n, lo, hi):
             if n is None:
                 return True, 0

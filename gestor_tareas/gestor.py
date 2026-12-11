@@ -1,10 +1,7 @@
 """GestorTareas: une el MaxHeap y el AVL.
 
-Este es el CONTRATO entre backend y GUI. La GUI solo usa estos metodos;
-nunca toca el heap ni el AVL directamente.
-
-Las dos estructuras guardan el MISMO objeto Tarea (no copias), asi que
-siempre estan sincronizadas.
+La interfaz usa solo estos metodos. El heap y el AVL guardan el mismo
+objeto Tarea, por eso los cambios se ven en las dos estructuras.
 """
 from __future__ import annotations
 
@@ -67,7 +64,7 @@ class GestorTareas:
         return tarea
 
     def pendientes_en_orden(self) -> list[Tarea]:
-        """Pendientes de mas a menos prioritaria (para la tabla). O(n log n)."""
+        """Pendientes de mas a menos prioritaria. O(n log n)."""
         return sorted(self.heap.datos, key=lambda t: t.clave(), reverse=True)
 
     def todas_por_id(self) -> list[Tarea]:
@@ -75,13 +72,13 @@ class GestorTareas:
         return self.avl.inorden()
 
     def heap_como_lista(self) -> list[Tarea]:
-        """Arreglo interno del heap, en orden de posiciones (para dibujarlo)."""
+        """Arreglo interno del heap en orden de posiciones."""
         return list(self.heap.datos)
 
     def avl_raiz(self):
-        """Raiz del AVL (NodoAVL con .tarea, .izq, .der, .altura) para dibujarlo."""
+        """Raiz del AVL (NodoAVL con tarea, izq, der y altura)."""
         return self.avl.raiz
 
     def ultimas_rotaciones(self, cuantas: int = 5) -> list[str]:
-        """Ultimas rotaciones hechas por el AVL, p. ej. ["RR en 101"]."""
+        """Ultimas rotaciones hechas por el AVL, por ejemplo ["RR en 101"]."""
         return self.avl.rotaciones[-cuantas:]

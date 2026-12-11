@@ -4,9 +4,9 @@ El monticulo se guarda en un arreglo `datos`. Como Python indexa desde 0,
 los hijos de la posicion i estan en 2i+1 y 2i+2, y su padre en (i-1)//2
 (en clase, indexando desde 1, son 2i, 2i+1 y i//2: es la misma idea).
 
-Ademas se guarda `posicion`: un diccionario id -> indice en el arreglo.
-Asi se puede encontrar y eliminar CUALQUIER tarea en O(log n) sin
-recorrer el arreglo (necesario para "completar" una tarea).
+Ademas se guarda `posicion`, un diccionario id -> indice en el arreglo,
+para poder eliminar cualquier tarea (al completarla) en O(log n) sin
+recorrer todo el arreglo.
 """
 from __future__ import annotations
 
@@ -70,7 +70,7 @@ class MaxHeap:
         self._bajar(self.posicion[id])
 
     def es_valido(self) -> bool:
-        """Verifica la propiedad del monticulo y el mapa de posiciones (para pruebas)."""
+        """Revisa la propiedad del monticulo y el diccionario de posiciones."""
         n = len(self.datos)
         for i in range(n):
             for h in (2 * i + 1, 2 * i + 2):

@@ -1,22 +1,24 @@
-# Diagramas del sistema
+# Diagramas
 
-Diseño previo al desarrollo. Los diagramas están en Mermaid y GitHub los dibuja automáticamente.
+Antes de programar hicimos estos diagramas para definir cómo se organiza la aplicación y cómo se comunican sus partes.
 
-## 1. Arquitectura
+## Arquitectura
 
-La GUI solo conoce a `GestorTareas`. El gestor coordina las dos estructuras, que comparten los mismos objetos `Tarea`.
+Muestra las capas del sistema. La interfaz solo se comunica con `GestorTareas`, y el gestor es el que maneja el montículo y el árbol AVL. Las dos estructuras guardan las mismas tareas.
 
 ```mermaid
 flowchart TD
-    U([Usuario]) --> GUI["GUI · Tkinter<br/>gui/app.py"]
-    GUI -->|agregar, buscar, atender,<br/>completar, actualizar| G["GestorTareas<br/>gestor.py"]
-    G -->|prioridad| H["MaxHeap<br/>heap.py"]
-    G -->|id| A["AVL<br/>avl.py"]
-    H -.misma referencia.-> T[("Tarea<br/>tarea.py")]
-    A -.misma referencia.-> T
+    U([Usuario]) --> GUI["Interfaz (Tkinter)<br/>gui/app.py"]
+    GUI --> G["GestorTareas<br/>gestor.py"]
+    G -->|por prioridad| H["MaxHeap<br/>heap.py"]
+    G -->|por id| A["AVL<br/>avl.py"]
+    H --> T[("Tarea<br/>tarea.py")]
+    A --> T
 ```
 
-## 2. Diagrama de clases
+## Clases
+
+Atributos y métodos principales de cada clase y la relación entre ellas.
 
 ```mermaid
 classDiagram
@@ -29,7 +31,7 @@ classDiagram
         +clave() tuple
     }
     class MaxHeap {
-        +list~Tarea~ datos
+        +list datos
         +dict posicion
         +insertar(tarea)
         +ver_maximo() Tarea
@@ -70,9 +72,9 @@ classDiagram
         +avl_raiz() NodoAVL
     }
     class App {
-        <<GUI Tkinter>>
+        interfaz Tkinter
     }
-    App --> GestorTareas : usa
+    App --> GestorTareas
     GestorTareas *-- MaxHeap
     GestorTareas *-- AVL
     AVL *-- NodoAVL
@@ -80,7 +82,9 @@ classDiagram
     NodoAVL o-- Tarea
 ```
 
-## 3. Secuencia: agregar tarea
+## Agregar una tarea
+
+Pasos que se siguen cuando el usuario agrega una tarea. Primero se revisa en el AVL que el id no exista y después se inserta en las dos estructuras.
 
 ```mermaid
 sequenceDiagram
@@ -89,23 +93,25 @@ sequenceDiagram
     participant G as GestorTareas
     participant A as AVL
     participant H as MaxHeap
-    U->>GUI: llena el formulario y pulsa "Agregar"
-    GUI->>G: agregar(Tarea)
+    U->>GUI: Agregar tarea
+    GUI->>G: agregar(tarea)
     G->>A: buscar(id)
     alt el id ya existe
-        A-->>G: Tarea
-        G-->>GUI: ValueError
-        GUI-->>U: mensaje "id repetido"
+        A-->>G: tarea
+        G-->>GUI: error
+        GUI-->>U: mensaje de id repetido
     else id nuevo
         A-->>G: None
-        G->>A: insertar(tarea) — rota si se desbalancea
-        G->>H: insertar(tarea) — sift-up
+        G->>A: insertar(tarea) y rebalancear
+        G->>H: insertar(tarea) y subir
         G-->>GUI: ok
-        GUI-->>U: refresca tabla y dibujos
+        GUI-->>U: actualiza la tabla
     end
 ```
 
-## 4. Secuencia: completar tarea / atender siguiente
+## Completar y atender tareas
+
+Al completar una tarea se elimina por su id de las dos estructuras. Al atender la siguiente se saca la raíz del montículo y luego se borra del AVL.
 
 ```mermaid
 sequenceDiagram
@@ -114,33 +120,33 @@ sequenceDiagram
     participant G as GestorTareas
     participant A as AVL
     participant H as MaxHeap
-    U->>GUI: "Completar" (id)
+    U->>GUI: Completar (id)
     GUI->>G: completar(id)
-    G->>A: eliminar(id) — reemplaza por el next y rebalancea
-    A-->>G: Tarea
-    G->>H: eliminar(id) — usa posicion[id], O(log n)
-    G-->>GUI: Tarea
-    U->>GUI: "Atender siguiente"
+    G->>A: eliminar(id)
+    A-->>G: tarea
+    G->>H: eliminar(id)
+    G-->>GUI: tarea
+    U->>GUI: Atender siguiente
     GUI->>G: atender_siguiente()
-    G->>H: extraer_maximo() — sift-down
-    H-->>G: Tarea más prioritaria
+    G->>H: extraer_maximo()
+    H-->>G: tarea con mayor prioridad
     G->>A: eliminar(tarea.id)
-    G-->>GUI: Tarea
+    G-->>GUI: tarea
 ```
 
-## 5. Ejemplo del enunciado
+## Ejemplo del enunciado
 
-Tareas: 101 "Estudiar para el examen" (alta), 102 "Comprar útiles escolares" (media), 103 "Revisar correos electrónicos" (baja).
+Las tres tareas del enunciado: 101 "Estudiar para el examen" (alta), 102 "Comprar útiles escolares" (media) y 103 "Revisar correos electrónicos" (baja).
 
-**MaxHeap** (por prioridad): la raíz es 101, la primera en atenderse.
+En el montículo la raíz es la 101 porque tiene la prioridad más alta.
 
 ```mermaid
 flowchart TD
-    h0["101 · alta<br/>posición 0"] --> h1["102 · media<br/>posición 1"]
-    h0 --> h2["103 · baja<br/>posición 2"]
+    h0["101 alta<br/>posición 0"] --> h1["102 media<br/>posición 1"]
+    h0 --> h2["103 baja<br/>posición 2"]
 ```
 
-**AVL** (por id): al insertar 101, 102 y 103 en orden queda cargado a la derecha y se hace una rotación **RR en 101**. La raíz queda en 102, y buscar cualquier id toma a lo sumo 2 comparaciones.
+En el AVL, al insertar 101, 102 y 103 en ese orden el árbol se carga a la derecha y se hace una rotación RR en 101, así que la raíz queda en 102.
 
 ```mermaid
 flowchart TD
@@ -148,13 +154,13 @@ flowchart TD
     a0 --> a2["103"]
 ```
 
-## 6. Complejidad de las operaciones
+## Complejidad
 
-| Operación | MaxHeap | AVL | GestorTareas |
+| Operación | MaxHeap | AVL | Total |
 |---|---|---|---|
 | Agregar tarea | O(log n) | O(log n) | O(log n) |
-| Ver la más prioritaria | O(1) | — | O(1) |
+| Ver la más prioritaria | O(1) | - | O(1) |
 | Atender la más prioritaria | O(log n) | O(log n) | O(log n) |
 | Completar tarea por id | O(log n) | O(log n) | O(log n) |
 | Actualizar prioridad | O(log n) | O(log n) | O(log n) |
-| Buscar por id | — | O(log n) | O(log n) |
+| Buscar por id | - | O(log n) | O(log n) |
