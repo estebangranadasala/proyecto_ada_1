@@ -6,10 +6,11 @@ Gestor de tareas que usa un montículo binario (MaxHeap) para atender primero la
 
 ## Integrantes
 
-| Nombre | Rol |
+| Nombre | Código |
 |---|---|
-| Esteban Granada Salamanca | Backend: montículo, árbol AVL, gestor y pruebas |
-| Ricardo David Hallado | Interfaz gráfica (GUI) y documentación |
+| Esteban Granada Salamanca | 2420705-2724 |
+| Ricardo David Hallado | 2419303-2724 |
+| Daniel Fernando Vallejo | 202343154 |
 
 ## Cómo poner a funcionar el programa
 
